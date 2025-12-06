@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WOW WATERS</title> 
+<style>
+    /* Google Font for Premium Look */
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500;700&display=swap');
+
+    :root {
+        --base-dark: #201331;
+        --royal: #201331;
+        --accent: #2ab7ca;
+        --gold: #ffd700;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        font-family: 'Montserrat', sans-serif;
+        background: linear-gradient(135deg, var(--royal), #0c3b5a);
+        color: white;
+        overflow-x: hidden;
+        position: relative;
+        cursor: none; /* hide default mouse pointer */
+    }
+
+    header {
+        text-align: center;
+        padding: 80px 20px;
+        background: linear-gradient(135deg, #002f4b, #005f73);
+        color: var(--gold);
+        letter-spacing: 2px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        position: relative;
+        z-index: 5;
+    }
+
+    header h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 3.5rem;
+        margin: 0;
+        animation: fadeInDown 1.2s ease-in-out;
+    }
+
+    header p {
+        font-size: 1.2rem;
+        color: #f0f0f0;
+        margin-top: 10px;
+        animation: fadeInUp 1.2s ease-in-out;
+    }
+
+    .section {
+        padding: 60px 20px;
+        text-align: center;
+        max-width: 1000px;
+        margin: auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .section h2 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        color: var(--gold);
+    }
+
+    .section p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #dcdcdc;
+    }
+
+    .cta-button {
+        display: inline-block;
+        background: var(--gold);
+        color: #002f4b;
+        padding: 15px 40px;
+        border-radius: 30px;
+        font-size: 1.2rem;
+        text-decoration: none;
+        margin-top: 30px;
+        font-weight: 600;
+        transition: 0.3s;
+        border: none;
+        cursor: pointer;
+    }
+
+    .cta-button:hover {
+        background: #ffdb4d;
+        transform: scale(1.05);
+    }
+
+    /* Bulk Order Section */
+    #bulk-order {
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,215,0,0.4);
+        border-radius:12px;
+        margin: 40px auto;
+        max-width: 1000px;
+        padding: 40px 30px;
+        position: relative;
+        z-index: 2;
+    }
+    #bulk-order h2 { color: var(--gold); }
+    #bulk-order form input,
+    #bulk-order form textarea {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        outline: none;
+        background: rgba(255,255,255,0.1);
+        color: #000;
+        resize: vertical;
+    }
+    #bulk-order label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+        text-align: left;
+        color: #fff;
+    }
+    #bulk-order .flex-row {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+    #bulk-order .flex-row > div {
+        min-width: 160px;
+        flex: 1 1 220px;
+    }
+    #bulk-order .submit-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+        justify-content: center;
+    }
+
+    /* Contact Box */
+    #contact {
+        background: rgba(0,47,75,0.85);
+        border: 1px solid var(--gold);
+        border-radius:14px;
+        max-width:800px;
+        margin: 0 auto 60px;
+        padding: 40px 30px;
+        position: relative;
+        z-index: 2;
+    }
+    #contact h2 { color: var(--gold); }
+    .contact-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap:25px;
+        justify-content:center;
+        padding:10px 0;
+    }
+    .contact-item {
+        flex:1 1 180px;
+        min-width:160px;
+        background: rgba(255,255,255,0.03);
+        padding:14px;
+        border-radius:10px;
+        text-align: left;
+        font-size: 0.95rem;
+    }
+    .contact-item strong { display:block; margin-bottom:6px; }
+    .contact-item a { color: var(--gold); text-decoration: none; }
+
+    footer {
+        background: #001f2d;
+        text-align: center;
+        padding: 20px;
+        color: #aaa;
+        font-size: 0.9rem;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Bottle styles */
+    .bottle {
+        position: fixed;
+        width: 36px;
+        height: 72px;
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0.85;
+        mix-blend-mode: screen;
+        transform: translate3d(0,0,0);
+        will-change: transform;
+        transition: transform .2s ease;
+        z-index: 1;
+        filter: drop-shadow(0 8px 30px rgba(255,255,255,0.18));
+    }
+    .bottle svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+
+    /* Custom pointer with inner dot */
+    #wow-pointer {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 2rem;
+        height: 2rem;
+        border: 2px solid rgba(255,215,0,0.9);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transition: transform .15s ease-out;
+        mix-blend-mode: normal;
+        background: rgba(255,255,255,0.03);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    #wow-pointer::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        background: var(--gold);
+        border-radius: 50%;
+        display: block;
+    }
+
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>WOW WATERS</h1>
+    <p>Pure Luxury in Every Sip</p>
+</header>
+
+<section class="section">
+    <h2>Why Choose WOW WATERS?</h2>
+    <p>
+        At WOW WATERS, we believe hydration should be more than a necessity — it should be a luxury. 
+        Drink hydrating water all the time from WOW WATERS at a valuable price, 24×7. Our premium bottled water is sourced from the purest springs and carefully bottled to preserve its natural minerals and freshness. Every sip delivers not just refreshment, but an experience.
+    </p>
+    <button class="cta-button" onclick="document.getElementById('bulk-order')?.scrollIntoView({behavior:'smooth'})">Bulk Order Now</button>
+</section>
+
+<!-- Floating bottles overlay container -->
+<div id="bottles-container"></div>
+<div id="wow-pointer"></div>
+
+<!-- Bulk Order Section -->
+<section id="bulk-order">
+  <h2>Bulk Order</h2>
+  <p>Order in large quantities at valuable pricing. Fill the form and we'll get you hydrated—instantly via WhatsApp.</p>
+  <form id="bulkForm" style="margin-top:20px;">
+    <div class="flex-row">
+      <div>
+        <label for="bulk-name">Name</label>
+        <input id="bulk-name" name="name" required placeholder="Your Name" />
+      </div>
+      <div>
+        <label for="bulk-event">Event Type</label>
+        <input id="bulk-event" name="event" required placeholder="Wedding / Party" />
+      </div>
+      <div>
+        <label for="bulk-quantity">Quantity</label>
+        <input id="bulk-quantity" name="quantity" type="number" required min="1" placeholder="e.g., 200" />
+      </div>
+      <div>
+        <label for="bulk-date">Date</label>
+        <input id="bulk-date" name="date" type="date" required />
+      </div>
+    </div>
+    <div style="margin-top:16px;">
+      <label for="bulk-message">Additional Message (optional)</label>
+      <textarea id="bulk-message" name="message" rows="2" placeholder="Custom request"></textarea>
+    </div>
+    <div class="submit-row">
+      <button type="submit" class="cta-button" style="background: var(--gold); color:#002f4b; font-weight:700;">Place Bulk Order</button>
+      <div id="bulk-status" style="color:#fff; font-size:.95rem;"></div>
+    </div>
+  </form>
+</section>
+
+<!-- Contact Us Box -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <strong>Email:</strong>
+      <a href="mailto:xyz123@gmail.com">xyz123@gmail.com</a>
+    </div>
+    <div class="contact-item">
+      <strong>Phone:</strong>
+      <a href="tel:+918009574022">+91 80095 74022</a>
+    </div>
+    <div class="contact-item">
+      <strong>Instagram:</strong>
+      <div>@xyz123</div>
+    </div>
+    <div class="contact-item">
+      <strong>Telegram:</strong>
+      <div>@xyz123</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+    © 2025 WOW WATERS | Crafted with Passion & Purity
+</footer>
+
+<script>
+/* Pointer movement (custom circle + dot) */
+const pointer = document.getElementById('wow-pointer');
+let mouseX = window.innerWidth / 2;
+let mouseY = window.innerHeight / 2;
+window.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+});
+function animatePointer() {
+    const rect = pointer.getBoundingClientRect();
+    const half = rect.width / 2;
+    pointer.style.transform = `translate3d(${mouseX - half}px, ${mouseY - half}px,0)`;
+    requestAnimationFrame(animatePointer);
+}
+animatePointer();
+
+/* Bottle wandering logic */
+const bottleSVG = (color, idSuffix, variant) => {
+    if (variant === 'slim') {
+        return `
+<svg viewBox="0 0 60 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="grad-${idSuffix}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="${color}" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect x="15" y="15" width="30" height="25" rx="6" ry="6" fill="#e6e6e6" opacity="0.9"/>
+  <path d="M15 40 h30 v85 a8 8 0 0 1 -8 8 h-14 a8 8 0 0 1 -8 -8 z" fill="url(#grad-${idSuffix})" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+  <circle cx="30" cy="100" r="16" fill="rgba(255,255,255,0.08)" />
+  <circle cx="30" cy="100" r="10" fill="${color}" opacity="0.35"/>
+</svg>`;
+    } else if (variant === 'rounded') {
+        return `
+<svg viewBox="0 0 90 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="grad-${idSuffix}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="${color}" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect x="20" y="10" width="50" height="35" rx="12" ry="12" fill="#e6e6e6" opacity="0.9"/>
+  <path d="M20 45 h50 v80 a12 12 0 0 1 -12 12 h-26 a12 12 0 0 1 -12 -12 z" fill="url(#grad-${idSuffix})" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+  <circle cx="45" cy="105" r="20" fill="rgba(255,255,255,0.08)" />
+  <circle cx="45" cy="105" r="14" fill="${color}" opacity="0.35"/>
+</svg>`;
+    } else {
+        return `
+<svg viewBox="0 0 80 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="grad-${idSuffix}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="${color}" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect x="20" y="10" width="40" height="30" rx="8" ry="8" fill="#e6e6e6" opacity="0.9"/>
+  <path d="M20 40 h40 v90 a10 10 0 0 1 -10 10 h-20 a10 10 0 0 1 -10 -10 z" fill="url(#grad-${idSuffix})" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+  <circle cx="40" cy="100" r="18" fill="rgba(255,255,255,0.08)" />
+  <circle cx="40" cy="100" r="12" fill="${color}" opacity="0.35"/>
+</svg>`;
+    }
+};
+
+const tintColors = [
+  '#00B4DB', '#FF9A9E', '#A18CD1', '#F6D365', '#FBC2EB',
+  '#84FAB0', '#667EEA', '#89F7FE', '#F093FB', '#4FACFE',
+  '#43E97B', '#FA709A', '#30CFD0', '#D299C2', '#FDE68A',
+  '#34D399', '#F9A8D4', '#60A5FA', '#FFCB7E', '#B0E57C', '#6A94FF', '#F5A9FF', '#5AD9D9', '#FFD1A9'
+];
+const variants = ['default', 'slim', 'rounded'];
+const bottles = [];
+const BOTTLE_COUNT = 22;
+const container = document.getElementById('bottles-container');
+
+for (let i = 0; i < BOTTLE_COUNT; i++) {
+    const color = tintColors[i % tintColors.length];
+    const b = document.createElement('div');
+    b.className = 'bottle';
+    const variant = variants[i % variants.length];
+    const idSuffix = color.replace('#','') + variant + i;
+    b.innerHTML = bottleSVG(color, idSuffix, variant);
+    b._x = Math.random() * window.innerWidth;
+    b._y = Math.random() * window.innerHeight;
+    b._vx = (Math.random() - 0.5) * 1;
+    b._vy = (Math.random() - 0.5) * 1;
+    b._ease = 0.05 + Math.random() * 0.05;
+    container.appendChild(b);
+    bottles.push(b);
+}
+
+function animateBottles() {
+    const now = performance.now() / 1000;
+    bottles.forEach((b, idx) => {
+        // purely wandering behavior
+        if (Math.random() < 0.02) {
+            b._vx += (Math.random() - 0.5) * 0.4;
+            b._vy += (Math.random() - 0.5) * 0.4;
+        }
+        // limit velocity
+        b._vx = Math.max(Math.min(b._vx, 1.2), -1.2);
+        b._vy = Math.max(Math.min(b._vy, 1.2), -1.2);
+        b._x += b._vx;
+        b._y += b._vy;
+        // gentle oscillation
+        b._x += Math.sin(now * 0.5 + idx) * 0.1;
+        b._y += Math.cos(now * 0.6 + idx * 1.1) * 0.1;
+
+        // wrap around edges
+        if (b._x < -60) b._x = window.innerWidth + 40;
+        if (b._x > window.innerWidth + 60) b._x = -40;
+        if (b._y < -80) b._y = window.innerHeight + 40;
+        if (b._y > window.innerHeight + 80) b._y = -40;
+
+        b.style.transform = `translate3d(${b._x - 18}px, ${b._y - 36}px, 0)`;
+    });
+    requestAnimationFrame(animateBottles);
+}
+animateBottles();
+
+/* Bulk order form logic */
+document.getElementById('bulkForm')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const name = form.name.value.trim();
+    const eventType = form.event.value.trim();
+    const quantity = form.quantity.value.trim();
+    const date = form.date.value;
+    const extra = form.message.value.trim();
+    const statusEl = document.getElementById('bulk-status');
+
+    if (!name || !eventType || !quantity || !date) {
+      if (statusEl) statusEl.textContent = 'Please fill required fields.';
+      return;
+    }
+
+    let msg = `hello BULK ORDER
+Name: ${name}
+Event: ${eventType}
+Quantity: ${quantity}
+Date: ${date}`;
+    if (extra) msg += `\nDetails: ${extra}`;
+
+    const encoded = encodeURIComponent(msg);
+    const waNumber = '918009574022';
+    const waURL = `https://wa.me/${waNumber}?text=${encoded}`;
+
+    if (statusEl) statusEl.textContent = 'Redirecting to WhatsApp...';
+
+    setTimeout(() => {
+      window.location.href = waURL;
+    }, 200);
+});
+</script>
+
+</body>
+</html>
